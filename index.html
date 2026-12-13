@@ -62,9 +62,14 @@ td.wk small{display:block;font-weight:400;color:var(--mut);font-size:11px}
 .sw button.on,.actions button.pri{background:var(--acc);color:var(--chipfg)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .actions button{padding:6px 14px}
-.disc{font-size:12px;color:var(--mut);margin:16px 0}
-.inst{font-size:12px;color:var(--mut);margin:0 0 16px}
-.empty{color:var(--mut);text-align:center;padding:20px}
+.note{background:var(--warnbg);border-radius:10px;border-inline-start:4px solid var(--warn);padding:10px 14px;margin:14px 0 8px;font-size:14px}
+.note strong{display:block;color:var(--warn);margin-bottom:2px}
+.note ul{margin:0;padding-inline-start:20px}
+.facts{font-size:12px;color:var(--mut);margin:0 0 16px}
+.inst{font-size:13px;color:var(--mut);margin:0 0 16px}
+.inst summary{margin-top:0}
+.inst p{margin:6px 0}
+.empty{color:var(--mut);text-align:center;padding:22px 16px;border:2px dashed var(--line);border-radius:12px}
 @media print{
 :root:root:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#999;--acc:#0e6b57;--accbg:#e8f1ee;--warn:#7a4800;--warnbg:#fff1d6;--chipfg:#fff;--p1:#0e6b57;--p2:#2f5fb3;--p3:#b4531c;--p4:#7a3fa0;--p5:#a8316a;--p6:#5d6b00}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -96,8 +101,9 @@ body{background:#fff;color:#000}
 
 <div id="out"><div class="warn">⚠ الـ JavaScript مش شغال في الصفحة دي. لو بتفتح الملف من واتساب أو Gmail أو معاينة Drive أو مدير الملفات، احفظه وافتحه من متصفح Chrome (أو Samsung Internet / Safari) مباشرة.<br dir="ltr"><span dir="ltr">JavaScript is not running here. Open this page from a real browser (Chrome / Safari), not from a chat or file preview.</span></div></div>
 
-<p class="disc" data-i18n="disc">الأداة بتساعد في الحساب والتنظيم بس. الجرعة والتقسيم لازم يراجعهم الدكتور المعالج أو الصيدلي الإكلينيكي قبل التطبيق. الجرعة المعتمدة في النشرة 0.66 مجم/كجم أسبوعيًا، وكل حقنة من قلم 24 مجم بحد أقصى 12 مجم، وكل حقنة في مكان مختلف.</p>
-<p class="inst" id="inst" data-i18n="inst"></p>
+<section class="note" role="note"><strong data-i18n="noteTitle">تنبيه مهم</strong><ul><li data-i18n="note1">هذه الأداة للمساعدة في الحساب والتنظيم فقط.</li><li data-i18n="note2">يجب أن يراجع الطبيب المعالج أو الصيدلي الإكلينيكي الجرعة والتقسيم قبل التطبيق.</li></ul></section>
+<p class="facts" data-i18n="facts">الجرعة المعتمدة في النشرة: 0.66 مجم/كجم أسبوعيًا · أقصى جرعة للحقنة الواحدة من قلم 24 مجم: 12 مجم · كل حقنة في مكان مختلف من الجسم.</p>
+<details class="inst" id="inst"><summary data-i18n="instTitle">📲 ثبّتها كتطبيق على موبايلك</summary><p data-i18n="instIos">آيفون: افتحها في <bdi dir="ltr">Safari → Share → Add to Home Screen</bdi></p><p data-i18n="instAnd">أندرويد: افتحها في <bdi dir="ltr">Chrome → ⋮ → Install app</bdi></p></details>
 </main>
 
 <script>
@@ -116,9 +122,14 @@ ar:{
  start:'أول يوم حقن (اختياري)',adv:'إعدادات متقدمة',
  penmg:'حجم القلم (مجم)',maxinj:'أقصى جرعة في الحقنة (مجم)',
  shelf:'صلاحية القلم بعد أول استخدام (يوم)',shelfHint:'راجع النشرة وعدّل الرقم لو مختلف.',
- disc:'الأداة بتساعد في الحساب والتنظيم بس. الجرعة والتقسيم لازم يراجعهم الدكتور المعالج أو الصيدلي الإكلينيكي قبل التطبيق. الجرعة المعتمدة في النشرة 0.66 مجم/كجم أسبوعيًا، وكل حقنة من قلم 24 مجم بحد أقصى 12 مجم، وكل حقنة في مكان مختلف.',
- inst:'تثبيتها على الموبايل: Share ← Add to Home Screen (آيفون)، أو القائمة ← تثبيت التطبيق (أندرويد). بعد التثبيت بتشتغل من غير إنترنت.',
- empty:'اكتب الوزن أو الجرعة عشان يظهر الجدول.',
+ noteTitle:'تنبيه مهم',
+ note1:'هذه الأداة للمساعدة في الحساب والتنظيم فقط.',
+ note2:'يجب أن يراجع الطبيب المعالج أو الصيدلي الإكلينيكي الجرعة والتقسيم قبل التطبيق.',
+ facts:'الجرعة المعتمدة في النشرة: 0.66 مجم/كجم أسبوعيًا · أقصى جرعة للحقنة الواحدة من قلم 24 مجم: 12 مجم · كل حقنة في مكان مختلف من الجسم.',
+ instTitle:'📲 ثبّتها كتطبيق على موبايلك',
+ instIos:'آيفون: افتحها في <bdi dir="ltr">Safari → Share → Add to Home Screen</bdi>',
+ instAnd:'أندرويد: افتحها في <bdi dir="ltr">Chrome → ⋮ → Install app</bdi>',
+ empty:'أدخل وزن المريض أو الجرعة الأسبوعية ليظهر الجدول.',
  mg:'مجم',pen:'قلم ',
  sumDose:'مجم أسبوعيًا (محسوبة)',sumInj:'حقن في الأسبوع',sumPens:'أقلام للشهر',
  rnd:function(dx,d){return 'الجرعة المحسوبة <b>'+dx+'</b> مجم، لكن القلم بيتظبط كل 0.2 مجم بس، فمينفعش يدي الرقم ده بالظبط. الجدول بيستخدم <b>'+d+'</b> مجم في الأسبوع. غيّر التقريب لو الدكتور عايز: '},
@@ -140,9 +151,14 @@ en:{
  start:'First injection date (optional)',adv:'Advanced settings',
  penmg:'Pen size (mg)',maxinj:'Max dose per injection (mg)',
  shelf:'Pen shelf life after first use (days)',shelfHint:'Check the leaflet and change the number if different.',
- disc:'This tool only helps with calculation and organisation. The dose and the split must be reviewed by the treating doctor or clinical pharmacist before use. The labelled dose is 0.66 mg/kg weekly; each injection from a 24 mg pen is at most 12 mg, each at a different site.',
- inst:'Install on your phone: Share → Add to Home Screen (iPhone), or menu → Install app (Android). After installing it works offline.',
- empty:'Enter the weight or dose to see the table.',
+ noteTitle:'Important notice',
+ note1:'This tool only helps with calculation and organisation.',
+ note2:'The treating doctor or clinical pharmacist must review the dose and the split before use.',
+ facts:'Labelled dose: 0.66 mg/kg weekly · maximum per injection from a 24 mg pen: 12 mg · each injection at a different body site.',
+ instTitle:'📲 Install as an app on your phone',
+ instIos:'iPhone: open in <bdi dir="ltr">Safari → Share → Add to Home Screen</bdi>',
+ instAnd:'Android: open in <bdi dir="ltr">Chrome → ⋮ → Install app</bdi>',
+ empty:'Enter the patient weight or weekly dose to show the table.',
  mg:'mg',pen:'Pen ',
  sumDose:'mg weekly (calculated)',sumInj:'injections per week',sumPens:'pens for the month',
  rnd:function(dx,d){return 'The calculated dose is <b>'+dx+'</b> mg, but the pen only adjusts in 0.2 mg steps, so it cannot deliver exactly this. The table uses <b>'+d+'</b> mg per week. Change the rounding if the doctor prefers: '},
@@ -163,7 +179,7 @@ function standalone(){try{return (window.matchMedia&&window.matchMedia('(display
 function applyLang(){
   var h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';document.title=t('title');
   var els=document.querySelectorAll('[data-i18n]');
-  for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-i18n'));
+  for(var i=0;i<els.length;i++)els[i].innerHTML=t(els[i].getAttribute('data-i18n'));
   $('lang').textContent=t('other');
   $('inst').hidden=standalone();
 }
