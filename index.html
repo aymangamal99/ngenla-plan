@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطة شهر Ngenla 24 مجم</title>
+<meta name="claude:search" content="أداة حساب بالعربي: بتكتب الوزن أو الجرعة الأسبوعية لـ Ngenla وبتطلع جدول واحد لشهر (4 أسابيع) فيه الحقن (حد أقصى 12 مجم) وكل حقنة من أنهي قلم 24 مجم. شبه جدول جرعات وأقلام أسبوعي.">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#16231f;--mut:#5b6b66;--line:#cfd8d3;--acc:#0e6b57;--accbg:#e3f1ec;--warn:#9a5b00;--warnbg:#fff1d6;--chipfg:#fff;
+--p1:#0e6b57;--p2:#2f5fb3;--p3:#b4531c;--p4:#7a3fa0;--p5:#a8316a;--p6:#5d6b00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1715;--card:#17211e;--ink:#e8f0ed;--mut:#9db0a9;--line:#35483f;--acc:#4cc2a4;--accbg:#173a31;--warn:#f0b254;--warnbg:#3a2c10;--chipfg:#0b1210;
+--p1:#4cc2a4;--p2:#7fa6ee;--p3:#f09a63;--p4:#c795e6;--p5:#ee7fae;--p6:#bfcc54}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1715;--card:#17211e;--ink:#e8f0ed;--mut:#9db0a9;--line:#35483f;--acc:#4cc2a4;--accbg:#173a31;--warn:#f0b254;--warnbg:#3a2c10;--chipfg:#0b1210;--p1:#4cc2a4;--p2:#7fa6ee;--p3:#f09a63;--p4:#c795e6;--p5:#ee7fae;--p6:#bfcc54}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px;font-weight:700}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+input{width:100%;font:inherit;font-size:18px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr;text-align:right}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--mut);margin-top:3px}
+details summary{cursor:pointer;color:var(--acc);font-size:14px;margin-top:10px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--accbg);border-radius:10px;padding:10px 6px;text-align:center}
+.sum b{display:block;font-size:22px;color:var(--acc);line-height:1.2}
+.sum span{font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 4px;text-align:center;vertical-align:middle}
+th{background:var(--accbg);color:var(--ink);font-weight:700;font-size:13px}
+td.wk{font-weight:700;white-space:nowrap;background:var(--accbg)}
+td.wk small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.dr{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0}
+.dr b{font-size:18px;line-height:1.2}
+.dr + .dr{border-top:2px dashed var(--warn);margin-top:3px;padding-top:3px}
+.split{background:var(--warnbg)}
+.chip{display:inline-block;background:var(--p1);color:var(--chipfg);border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;line-height:1.7}
+.rem{font-size:12px;color:var(--mut);line-height:1.4}
+.rem b{color:var(--ink);font-size:13px}
+.opn{display:block;color:var(--acc);font-weight:600;font-size:11px}
+.legend{font-size:13px;color:var(--mut);margin:0 0 12px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.rnd{background:var(--accbg);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.sw{display:inline-flex;gap:6px;margin-top:6px}
+.sw button{font:inherit;font-size:14px;border:1px solid var(--acc);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 12px;cursor:pointer}
+.sw button.on{background:var(--acc);color:var(--chipfg)}
+.disc{font-size:12px;color:var(--mut);margin:16px 0}
+.empty{color:var(--mut);text-align:center;padding:20px}
+@media print{body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<h1>خطة شهر Ngenla 24 مجم</h1>
+<p class="sub">اكتب الوزن أو الجرعة، وبيطلع جدول واحد لمدة شهر (4 أسابيع).</p>
+
+<section class="card">
+<div class="grid">
+<div><label for="wt">وزن المريض (كجم)</label><input id="wt" type="text" inputmode="decimal" autocomplete="off" placeholder="50"></div>
+<div><label for="dose">الجرعة الأسبوعية (مجم)</label><input id="dose" type="text" inputmode="decimal" autocomplete="off" placeholder="33"></div>
+<div class="full hint">لو كتبت الوزن، الجرعة = الوزن × 0.66 بالظبط من غير أي تقريب، وتقدر تعدلها.</div>
+<input id="wks" type="hidden" value="4">
+<div class="full"><label for="start">أول يوم حقن (اختياري)</label><input id="start" type="date"></div>
+</div>
+<details><summary>إعدادات متقدمة</summary>
+<div class="grid" style="margin-top:8px">
+<div><label for="penmg">حجم القلم (مجم)</label><input id="penmg" type="number" step="0.2" value="24"></div>
+<div><label for="maxinj">أقصى جرعة في الحقنة (مجم)</label><input id="maxinj" type="number" step="0.2" value="12"></div>
+<div class="full"><label for="shelf">صلاحية القلم بعد أول استخدام (يوم)</label><input id="shelf" type="number" value="28"><div class="hint">راجع النشرة وعدّل الرقم لو مختلف.</div></div>
+</div></details>
+</section>
+
+<div id="out"><div class="warn">⚠ الـ JavaScript مش شغال في الصفحة دي. لو بتفتح الملف من واتساب أو Gmail أو معاينة Drive أو مدير الملفات، احفظه وافتحه من متصفح Chrome (أو Samsung Internet / Safari) مباشرة.</div></div>
+
+<p class="disc">الأداة بتساعد في الحساب والتنظيم بس. الجرعة والتقسيم لازم يراجعهم الدكتور المعالج أو الصيدلي الإكلينيكي قبل التطبيق. الجرعة المعتمدة في النشرة 0.66 مجم/كجم أسبوعيًا، وكل حقنة من قلم 24 مجم بحد أقصى 12 مجم، وكل حقنة في مكان مختلف.</p>
+</main>
+
+<script>
+window.onerror=function(m,s,l,c){var o=document.getElementById('out');if(o)o.innerHTML='<div class="warn" dir="ltr" style="text-align:left">JS error: '+String(m)+' (line '+l+')</div>'+o.innerHTML;return false};
+(function(){
+var U=0.2,RM='down',$=function(i){return document.getElementById(i)},num=function(v){return String(Math.round(v*1000)/1000)};
+var COL=['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)'];
+function nd(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٫٬,،]/g,'.').replace(/[^0-9.]/g,'')}
+function pf(s){return parseFloat(nd(s))}
+function fmt(u){return String(Math.round(u*U*10)/10).replace(/\.0$/,'')}
+function chp(n){return '<span class="chip" style="background:'+COL[(n-1)%COL.length]+'">قلم '+n+'</span>'}
+
+function plan(doseMg,weeks,penMg,maxMg){
+  var dose=Math.round(doseMg/U),pen=Math.round(penMg/U),max=Math.round(maxMg/U);
+  var penNo=1,rem=pen,rows=[],first={},last={};
+  for(var w=1;w<=weeks;w++){
+    var left=dose,amts=[],injs=[],opened=[];
+    while(left>0){var a=Math.min(max,left);amts.push(a);left-=a}
+    if(amts.length>1&&amts[amts.length-1]<15){var n0=amts.length,b0=Math.floor(dose/n0),ex0=dose-b0*n0;amts=[];for(var q=0;q<n0;q++)amts.push(b0+(q<ex0?1:0))}
+    amts.forEach(function(a){
+      var need=a,parts=[];
+      while(need>0){
+        if(rem===0){penNo++;rem=pen}
+        var t=Math.min(need,rem);
+        parts.push({pen:penNo,u:t});
+        if(first[penNo]===undefined){first[penNo]=w;opened.push(penNo)}
+        last[penNo]=w;need-=t;rem-=t;
+      }
+      injs.push({u:a,parts:parts});
+    });
+    rows.push({w:w,injs:injs,opened:opened,pen:penNo,rem:rem});
+  }
+  return {rows:rows,pens:penNo,left:rem,first:first,last:last,total:dose*weeks,dose:dose};
+}
+
+function render(){
+  var d=pf($('dose').value),wk=parseInt($('wks').value,10),
+      penMg=pf($('penmg').value)||24,maxMg=pf($('maxinj').value)||12,
+      shelf=Math.round(pf($('shelf').value))||28,out=$('out');
+  if(!(d>0)||penMg<=0||maxMg<=0){out.innerHTML='<div class="empty">اكتب الوزن أو الجرعة عشان يظهر الجدول.</div>';return}
+  var dx=d,x=d/U,rx=Math.round(x),isDial=Math.abs(x-rx)<1e-6,units=isDial?rx:(RM==='up'?Math.ceil(x):Math.floor(x));d=units*U;
+  var p=plan(d,wk,penMg,maxMg),sd=$('start').value?new Date($('start').value+'T12:00:00'):null;
+  var warns=[],n,splits=0,cols=p.rows[0].injs.length;
+  for(n in p.first){
+    var span=(p.last[n]-p.first[n])*7;
+    if(span>=shelf)warns.push('قلم '+n+' بيتستخدم على '+span+' يوم من أول استخدام، وده بيوصل أو بيعدي مدة الصلاحية ('+shelf+' يوم). راجع النشرة والصيدلي.');
+  }
+  p.rows.forEach(function(r){r.injs.forEach(function(i){if(i.parts.length>1)splits++})});
+  var h='<div class="sum"><div><b>'+num(dx)+'</b><span>مجم أسبوعيًا (محسوبة)</span></div><div><b>'+cols+'</b><span>حقن في الأسبوع</span></div><div><b>'+p.pens+'</b><span>أقلام للشهر</span></div></div>';
+  if(!isDial){var lo=Math.round(Math.floor(dx/U)*U*10)/10,hi=Math.round(Math.ceil(dx/U)*U*10)/10;h+='<div class="rnd">الجرعة المحسوبة <b>'+num(dx)+'</b> مجم، لكن القلم بيتظبط كل 0.2 مجم بس، فمينفعش يدي الرقم ده بالظبط. الجدول بيستخدم <b>'+num(d)+'</b> مجم في الأسبوع. غيّر التقريب لو الدكتور عايز: <span class="sw"><button type="button" data-m="down"'+(RM==='down'?' class="on"':'')+'>لتحت '+num(lo)+'</button><button type="button" data-m="up"'+(RM==='up'?' class="on"':'')+'>لفوق '+num(hi)+'</button></span></div>'}
+  warns.forEach(function(w){h+='<div class="warn">'+w+'</div>'});
+  h+='<div class="scroll"><table><thead><tr><th>الأسبوع</th>';
+  for(var c=1;c<=cols;c++)h+='<th>حقنة '+c+'<br>(مجم)</th>';
+  h+='<th>بعد الأسبوع</th></tr></thead><tbody>';
+  p.rows.forEach(function(r){
+    var ds='';
+    if(sd){var x=new Date(sd.getTime());x.setDate(x.getDate()+7*(r.w-1));var t;try{t=x.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'})}catch(e){t=x.getDate()+'/'+(x.getMonth()+1)}ds='<small>'+t+'</small>'}
+    h+='<tr><td class="wk">'+r.w+ds+'</td>';
+    r.injs.forEach(function(i){
+      h+='<td'+(i.parts.length>1?' class="split"':'')+'>';
+      i.parts.forEach(function(pt){h+='<div class="dr"><b>'+fmt(pt.u)+'</b>'+chp(pt.pen)+'</div>'});
+      h+='</td>';
+    });
+    h+='<td><div class="rem">باقي <b>'+fmt(r.rem)+'</b><br>في '+chp(r.pen)+'</div>';
+    if(r.opened.length)h+='<span class="opn">فتحنا قلم '+r.opened.join('، ')+'</span>';
+    h+='</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<p class="legend">كل خلية = حقنة في مكان مختلف من الجسم.'+(splits?' الخلية الملونة فيها سطرين: الحقنة بتتكمل من قلمين، اسحب الرقم الأول من القلم الأول لحد ما يخلص، وبعدين الرقم التاني من القلم الجديد، وكل جزء في مكان مختلف من الجسم (يعني الأسبوع ده فيه وخزة زيادة).':'')+' إجمالي الشهر في الجدول '+fmt(p.total)+' مجم، والمتبقي في آخر قلم '+fmt(p.left)+' مجم.</p>';
+  out.innerHTML=h;
+}
+
+$('out').addEventListener('click',function(e){var m=e.target.getAttribute&&e.target.getAttribute('data-m');if(m){RM=m;render()}});
+function onWt(){
+  var w=pf($('wt').value);
+  if(w>0){$('dose').value=String(Math.round(w*0.66*1000)/1000)}
+  render();
+}
+['input','change'].forEach(function(ev){
+  $('wt').addEventListener(ev,onWt);
+  ['dose','start','penmg','maxinj','shelf'].forEach(function(i){$(i).addEventListener(ev,render)});
+});
+render();
+})();
+</script>
+</body>
+</html>
