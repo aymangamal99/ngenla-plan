@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خطة شهر Ngenla 24 مجم</title>
-<meta name="claude:search" content="أداة حساب بالعربي والإنجليزي: بتكتب الوزن أو الجرعة الأسبوعية لـ Ngenla وبتطلع جدول واحد لشهر (4 أسابيع) فيه الحقن (حد أقصى 12 مجم) وكل حقنة من أنهي قلم 24 مجم. فيها نسخ ومشاركة وطباعة للجدول. شبه جدول جرعات وأقلام أسبوعي.">
+<meta name="claude:search" content="أداة حساب بالعربي والإنجليزي: بتكتب الوزن أو الجرعة الأسبوعية لـ Ngenla وبتطلع جدول واحد لشهر (4 أسابيع) فيه الحقن (حد أقصى 12 مجم) وكل حقنة من أنهي قلم 24 مجم. فيها طباعة للجدول. شبه جدول جرعات وأقلام أسبوعي.">
 <meta name="theme-color" content="#0e6b57">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -129,10 +129,7 @@ ar:{
  legend:'كل خلية = حقنة في مكان مختلف من الجسم.',
  legendSplit:' الخلية الملونة فيها سطرين: الحقنة بتتكمل من قلمين، اسحب الرقم الأول من القلم الأول لحد ما يخلص، وبعدين الرقم التاني من القلم الجديد، وكل جزء في مكان مختلف من الجسم (يعني الأسبوع ده فيه وخزة زيادة).',
  legendTotal:function(t,l){return ' إجمالي الشهر في الجدول '+t+' مجم، والمتبقي في آخر قلم '+l+' مجم.'},
- copy:'نسخ الجدول',copied:'تم النسخ ✓',share:'مشاركة',print:'طباعة / PDF',
- cDose:'الجرعة الأسبوعية',cInj:'حقن في الأسبوع',cPens:'أقلام للشهر',cWeek:'أسبوع',cLeft:'باقي',cIn:'في قلم',
- cTotal:function(t,l){return 'إجمالي الشهر '+t+' مجم، المتبقي في آخر قلم '+l+' مجم'},
- cDisc:'مراجعة الدكتور أو الصيدلي الإكلينيكي لازمة قبل التطبيق.',
+ print:'طباعة / PDF',
  locale:'ar-EG-u-nu-latn',other:'English'
 },
 en:{
@@ -156,10 +153,7 @@ en:{
  legend:'Each cell = one injection at a different body site.',
  legendSplit:' A shaded cell with two lines means the injection is completed from two pens: draw the first number from the first pen until it is empty, then the second number from the new pen, each part at a different body site (so that week has one extra needle stick).',
  legendTotal:function(t,l){return ' Month total in the table: '+t+' mg; remaining in the last pen: '+l+' mg.'},
- copy:'Copy plan',copied:'Copied ✓',share:'Share',print:'Print / PDF',
- cDose:'Weekly dose',cInj:'Injections per week',cPens:'Pens for the month',cWeek:'Week',cLeft:'left',cIn:'in pen',
- cTotal:function(t,l){return 'Month total '+t+' mg, remaining in the last pen '+l+' mg'},
- cDisc:'Must be reviewed by the doctor or clinical pharmacist before use.',
+ print:'Print / PDF',
  locale:'en-GB',other:'عربي'
 }};
 var LANG='ar';
@@ -204,7 +198,6 @@ function plan(doseMg,weeks,penMg,maxMg){
 }
 
 /* ---------- output ---------- */
-var lastText='';
 function dateStr(sd,w){
   if(!sd)return '';
   var x=new Date(sd.getTime());x.setDate(x.getDate()+7*(w-1));
@@ -215,7 +208,7 @@ function render(){
   var d=pf($('dose').value),wk=parseInt($('wks').value,10),
       penMg=pf($('penmg').value)||24,maxMg=pf($('maxinj').value)||12,
       shelf=Math.round(pf($('shelf').value))||28,out=$('out');
-  if(!(d>0)||penMg<=0||maxMg<=0){lastText='';out.innerHTML='<div class="empty">'+t('empty')+'</div>';return}
+  if(!(d>0)||penMg<=0||maxMg<=0){out.innerHTML='<div class="empty">'+t('empty')+'</div>';return}
   var dx=d,x=d/U,rx=Math.round(x),isDial=Math.abs(x-rx)<1e-6,units=isDial?rx:(RM==='up'?Math.ceil(x):Math.floor(x));d=units*U;
   var p=plan(d,wk,penMg,maxMg),sd=$('start').value?new Date($('start').value+'T12:00:00'):null;
   var warns=[],n,splits=0,cols=p.rows[0].injs.length;
@@ -230,7 +223,6 @@ function render(){
   h+='<div class="scroll"><table><thead><tr><th>'+t('thWeek')+'</th>';
   for(var c=1;c<=cols;c++)h+='<th>'+t('thInj')(c)+'</th>';
   h+='<th>'+t('thAfter')+'</th></tr></thead><tbody>';
-  var tx=[t('title'),t('cDose')+': '+num(d)+' '+t('mg')+(isDial?'':' ('+num(dx)+')'),t('cInj')+': '+cols+' | '+t('cPens')+': '+p.pens,''];
   p.rows.forEach(function(r){
     var dt=dateStr(sd,r.w),ds=dt?'<small>'+dt+'</small>':'';
     h+='<tr><td class="wk">'+r.w+ds+'</td>';
@@ -242,30 +234,19 @@ function render(){
     h+='<td><div class="rem">'+t('left')+' <b>'+fmt(r.rem)+'</b><br>'+t('inn')+' '+chp(r.pen)+'</div>';
     if(r.opened.length)h+='<span class="opn">'+t('opened')+r.opened.join(LANG==='ar'?'، ':', ')+'</span>';
     h+='</td></tr>';
-    tx.push(t('cWeek')+' '+r.w+(dt?' ('+dt+')':'')+': '+r.injs.map(function(i){return i.parts.map(function(pt){return fmt(pt.u)+' ('+t('pen').replace(/\s+$/,'')+' '+pt.pen+')'}).join(' + ')}).join(' | ')+' - '+t('cLeft')+' '+fmt(r.rem)+' '+t('cIn')+' '+r.pen);
   });
   h+='</tbody></table></div>';
-  h+='<div class="actions"><button type="button" class="pri" data-act="copy">'+t('copy')+'</button>'+(navigator.share?'<button type="button" data-act="share">'+t('share')+'</button>':'')+'<button type="button" data-act="print">'+t('print')+'</button></div>';
+  h+='<div class="actions"><button type="button" class="pri" data-act="print">'+t('print')+'</button></div>';
   h+='<p class="legend">'+t('legend')+(splits?t('legendSplit'):'')+t('legendTotal')(fmt(p.total),fmt(p.left))+'</p>';
-  tx.push('',t('cTotal')(fmt(p.total),fmt(p.left)),t('cDisc'));
-  lastText=tx.join('\n');
   out.innerHTML=h;
 }
 
 /* ---------- actions ---------- */
-function copyText(s,done){
-  function fallback(){
-    try{var a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,s.length);var ok=document.execCommand('copy');document.body.removeChild(a);done(ok)}catch(e){done(false)}
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){done(true)},fallback)}else fallback();
-}
 $('out').addEventListener('click',function(e){
   var el=e.target,m=null,act=null;
   while(el&&el!==this){if(el.getAttribute){m=el.getAttribute('data-m');act=el.getAttribute('data-act');if(m||act)break}el=el.parentNode}
   if(m){RM=m;render();return}
-  if(act==='print'){window.print();return}
-  if(act==='copy'){var b=el;copyText(lastText,function(ok){if(ok){b.textContent=t('copied');setTimeout(function(){b.textContent=t('copy')},1800)}})}
-  if(act==='share'&&navigator.share){try{navigator.share({title:t('title'),text:lastText}).catch(function(){})}catch(err){}}
+  if(act==='print')window.print();
 });
 $('lang').addEventListener('click',function(){
   LANG=LANG==='ar'?'en':'ar';
